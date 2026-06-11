@@ -1,0 +1,22 @@
+name: DevOps Pipeline
+
+on:
+  push:
+    branches:
+     - master
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Print Branch
+        run: git branch
+
+      - name: Show Files
+        run: ls -la
+
+      - name: Print Message
+        run: echo "Pipeline Successfull"
